@@ -1,0 +1,16 @@
+﻿version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - pip install --upgrade pip
+        - pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+        - pip install huggingface_hub[cli]
+    build:
+      commands:
+        - pip install -e .
+        - huggingface-cli download fishaudio/fish-speech-1.5 --local-dir checkpoints/fish-speech-1.5
+  artifacts:
+    baseDirectory: .
+    files:
+      - '**/*'
